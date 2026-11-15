@@ -34,59 +34,39 @@ const ContactSection = () => {
     e.preventDefault();
     setStatus('sending');
 
+    let sent = false;
     try {
-      const payload = { ...formData, website: honeypot };
-      let sent = false;
-      try {
-        const response = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        sent = response.ok;
-      } catch {
-        sent = false;
-      }
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, website: honeypot }),
+      });
+      sent = response.ok;
+    } catch (error) {
+      console.error('Email sending error:', error);
+    }
 
-      // Fallback when the serverless function is missing or unconfigured:
-      // FormSubmit.co forwards the message with no API key. The very first
-      // submission sends a one-time activation email to the recipient.
-      if (!sent) {
-        if (honeypot) throw new Error('spam');
-        const response = await fetch('https://formsubmit.co/ajax/mahnader222@gmail.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            name: formData.name,
-            email: formData.email,
-            message: formData.message,
-            _subject: `Portfolio message from ${formData.name}`,
-            _replyto: formData.email,
-            _captcha: 'false',
-          }),
-        });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok || result.success === 'false') {
-          throw new Error(result.message ?? `Request failed with ${response.status}`);
-        }
-      }
-
+    if (sent) {
       toast({
         title: "Message sent!",
         description: "Thank you for your message. I'll get back to you soon.",
       });
-      
-      setFormData({
-        name: '',
-        email: '',
-        message: ''
-      });
+      setFormData({ name: '', email: '', message: '' });
       setStatus('idle');
-    } catch (error) {
-      setStatus('failed');
-      console.error('Email sending error:', error);
+      return;
     }
+
+    // Server couldn't send: open the visitor's email app with everything
+    // pre-filled, so the message still reaches the inbox with one click.
+    window.location.href = mailtoHref;
+    setStatus('failed');
   };
+
+  const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    `Portfolio message from ${formData.name}`
+  )}&body=${encodeURIComponent(
+    `${formData.message}\n\n— ${formData.name} (${formData.email})`
+  )}`;
 
   return (
     <section id="contact" className="comic-section comic-bg-cover section-padding">
@@ -202,13 +182,12 @@ const ContactSection = () => {
                     </Button>
                     {status === 'failed' && (
                       <p role="alert" className="comic-caption !block !w-full !normal-case !not-italic">
-                        Your message didn't send, but it's still here. Please try again, or{' '}
-                        <a
-                          className="underline"
-                          href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Message from ${formData.name}`)}&body=${encodeURIComponent(formData.message)}`}
-                        >
-                          email it to me directly
-                        </a>.
+                        Your email app should have opened with your message ready — just hit send.
+                        If it didn't,{' '}
+                        <a className="underline" href={mailtoHref}>
+                          click here
+                        </a>{' '}
+                        or write to {CONTACT_EMAIL}.
                       </p>
                     )}
                   </form>

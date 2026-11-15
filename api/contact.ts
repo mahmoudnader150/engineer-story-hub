@@ -1,12 +1,11 @@
 // Vercel Function: POST /api/contact
-// Sends contact-form messages through Resend from the server, so there is no
-// browser-side key, no expiring Gmail connection and no per-form activation.
+// Sends contact-form messages straight from your own Gmail account over SMTP.
+// No third-party email service. Requires one env var in Vercel:
+//   GMAIL_APP_PASSWORD  – a 16-character Google "App password"
+// Optional: GMAIL_USER (defaults to the address below).
+import nodemailer from 'nodemailer';
 
-const TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? 'mahnader222@gmail.com';
-// Until a domain is verified in Resend, only onboarding@resend.dev can send,
-// and only to the email address that owns the Resend account.
-const FROM_EMAIL = process.env.CONTACT_FROM_EMAIL ?? 'Portfolio <onboarding@resend.dev>';
-
+const GMAIL_USER = process.env.GMAIL_USER ?? 'mahnader222@gmail.com';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const json = (body: unknown, status = 200) =>
@@ -16,10 +15,10 @@ const json = (body: unknown, status = 200) =>
   });
 
 export async function POST(request: Request) {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error('RESEND_API_KEY is not set');
-    return json({ error: 'Email service is not configured.' }, 500);
+  const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, '');
+  if (!pass) {
+    console.error('GMAIL_APP_PASSWORD is not set');
+    return json({ error: 'not_configured' }, 503);
   }
 
   let body: Record<string, unknown>;
@@ -42,24 +41,24 @@ export async function POST(request: Request) {
   if (!EMAIL_RE.test(email) || email.length > 320) return json({ error: 'Please enter a valid email.' }, 400);
   if (!message || message.length > 10_000) return json({ error: 'Please enter a message.' }, 400);
 
-  const response = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      from: FROM_EMAIL,
-      to: [TO_EMAIL],
-      reply_to: email,
-      subject: `Portfolio message from ${name.replace(/[\r\n]+/g, ' ')}`,
-      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
-    }),
+  const transporter = nodemailer.createTransport({
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
+    auth: { user: GMAIL_USER, pass },
   });
 
-  if (!response.ok) {
-    console.error('Resend error', response.status, await response.text());
-    return json({ error: 'Failed to send message.' }, 502);
+  try {
+    await transporter.sendMail({
+      from: `"Portfolio Contact" <${GMAIL_USER}>`,
+      to: GMAIL_USER,
+      replyTo: `"${name.replace(/["\r\n]/g, '')}" <${email}>`,
+      subject: `Portfolio message from ${name.replace(/[\r\n]+/g, ' ')}`,
+      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+    });
+  } catch (err) {
+    console.error('Gmail SMTP error', err);
+    return json({ error: 'send_failed' }, 502);
   }
 
   return json({ ok: true });
