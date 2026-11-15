@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 /*
  * Original comic artwork, drawn entirely in code. Everything here is decorative,
@@ -41,12 +41,86 @@ const webPath = (
 
 const CORNER_WEB = webPath(0, 0, 300, 6, 6, 0, 90);
 
-/** A web anchored in the top-left corner of its box. Flip it with a scale utility. */
-export const WebCorner = ({ className = "" }: { className?: string }) => (
-  <svg viewBox="0 0 300 300" className={`pointer-events-none ${className}`} aria-hidden="true">
-    <path d={CORNER_WEB} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-  </svg>
+const webPoint = (r: number, deg: number) => {
+  const rad = (deg * Math.PI) / 180;
+  return `${round(r * Math.cos(rad))} ${round(r * Math.sin(rad))}`;
+};
+
+/** One web segment of a ring, sagging exactly like the threads drawn by webPath. */
+const ringTo = (r: number, fromDeg: number, toDeg: number) =>
+  `Q${webPoint(r * 0.84, (fromDeg + toDeg) / 2)} ${webPoint(r, toDeg)}`;
+
+/* A closed loop along the corner web's own threads, kept near the edge so page content doesn't hide the spider. */
+const SPIDER_ROUTE =
+  `M${webPoint(100, 15)}L${webPoint(250, 15)}` +
+  ringTo(250, 15, 30) +
+  `L${webPoint(100, 30)}` +
+  ringTo(100, 30, 15) + "Z";
+
+const SPIDER_LOOP_SECONDS = 26;
+
+/* Hip of each leg, then knee and foot, for the upper side. The lower side is mirrored. */
+const SPIDER_LEGS = [
+  { hip: [9, -6], path: "L24 -19L40 -13" },
+  { hip: [6, -8], path: "L16 -27L29 -33" },
+  { hip: [2, -8], path: "L-7 -27L-4 -38" },
+  { hip: [-2, -8], path: "L-20 -23L-33 -29" },
+];
+
+/** A comic spider facing +x, centred on 0,0. Its legs step in alternating sets. */
+const Spider = () => (
+  <>
+    {[1, -1].map((side) =>
+      SPIDER_LEGS.map(({ hip: [x, y], path }, leg) => (
+        <g key={`${side}${leg}`} transform={`scale(1 ${side})`}>
+          <path
+            className={(leg + (side > 0 ? 0 : 1)) % 2 ? "comic-spider-leg-b" : "comic-spider-leg-a"}
+            style={{ transformOrigin: `${x}px ${y}px` }}
+            d={`M${x} ${y}${path}`}
+            fill="none"
+            stroke="hsl(var(--ink))"
+            strokeWidth="3.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      )),
+    )}
+    {/* abdomen with a web pattern */}
+    <ellipse cx="-17" rx="19" ry="14.5" fill="hsl(var(--spider-red))" stroke="hsl(var(--ink))" strokeWidth="3" />
+    <path
+      d="M-33 0H-2M-17 -14V14M-29 -9Q-17 -3 -5 -9M-29 9Q-17 3 -5 9"
+      fill="none"
+      stroke="hsl(var(--ink))"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+    />
+    {/* head with white comic eyes */}
+    <circle cx="10" r="11" fill="hsl(var(--spider-blue))" stroke="hsl(var(--ink))" strokeWidth="3" />
+    <g fill="#fff" stroke="hsl(var(--ink))" strokeWidth="1.2" strokeLinejoin="round">
+      <path d="M18 -1C15 -2 10 -5 9 -8C13 -9 18 -6 18 -1Z" />
+      <path d="M18 1C15 2 10 5 9 8C13 9 18 6 18 1Z" />
+    </g>
+  </>
 );
+
+/** A web anchored in the top-left corner of its box, with a spider crawling its threads. Flip it with a scale utility. */
+export const WebCorner = ({ className = "" }: { className?: string }) => {
+  // A random start, so spiders in different corners never move in step.
+  const [delay] = useState(() => -Math.random() * SPIDER_LOOP_SECONDS);
+
+  return (
+    <svg viewBox="0 0 300 300" className={`pointer-events-none overflow-visible ${className}`} aria-hidden="true">
+      <path d={CORNER_WEB} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <g
+        className="comic-spider"
+        style={{ offsetPath: `path("${SPIDER_ROUTE}")`, animationDuration: `${SPIDER_LOOP_SECONDS}s`, animationDelay: `${delay}s` }}
+      >
+        <Spider />
+      </g>
+    </svg>
+  );
+};
 
 /** Strands of web sagging from the top edge of a section. */
 export const WebDivider = ({ className = "" }: { className?: string }) => (

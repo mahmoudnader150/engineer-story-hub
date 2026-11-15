@@ -4,24 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
-import emailjs from '@emailjs/browser';
 import { contactInfo, getIconComponent } from "@/data/portfolio-data";
 import SectionHeading from "@/components/comic/SectionHeading";
 import { WebCorner, WebDivider } from "@/components/comic/ComicArt";
 
 const CONTACT_EMAIL = 'mahnader222@gmail.com';
-
-/** Backup delivery when EmailJS is down, e.g. when its Gmail connection expires. */
-const sendViaFormSubmit = async (fields: { name: string; email: string; message: string }) => {
-  const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ ...fields, _subject: `Portfolio message from ${fields.name}`, _captcha: 'false' }),
-  });
-  const result = await response.json();
-  // FormSubmit answers 200 with success "false" for problems like an unactivated form.
-  if (String(result.success) !== 'true') throw new Error(result.message);
-};
 
 const ContactSection = () => {
   const { toast } = useToast();
@@ -31,6 +18,7 @@ const ContactSection = () => {
     email: '',
     message: ''
   });
+  const [honeypot, setHoneypot] = useState('');
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -47,22 +35,40 @@ const ContactSection = () => {
     setStatus('sending');
 
     try {
-      const head = `${formData.name} ${formData.email}`;
-      
+      const payload = { ...formData, website: honeypot };
+      let sent = false;
       try {
-        await emailjs.send(
-          'service_n3ckpnw',
-          'template_tq8b8qp',
-          {
-            head,
-            feedback: formData.message,
-            to_email: CONTACT_EMAIL
-          },
-          'SZgeL5iBEktSnu_1q'
-        );
-      } catch (emailJsError) {
-        console.warn('EmailJS failed, trying FormSubmit:', emailJsError);
-        await sendViaFormSubmit(formData);
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        sent = response.ok;
+      } catch {
+        sent = false;
+      }
+
+      // Fallback when the serverless function is missing or unconfigured:
+      // FormSubmit.co forwards the message with no API key. The very first
+      // submission sends a one-time activation email to the recipient.
+      if (!sent) {
+        if (honeypot) throw new Error('spam');
+        const response = await fetch('https://formsubmit.co/ajax/mahnader222@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            message: formData.message,
+            _subject: `Portfolio message from ${formData.name}`,
+            _replyto: formData.email,
+            _captcha: 'false',
+          }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.success === 'false') {
+          throw new Error(result.message ?? `Request failed with ${response.status}`);
+        }
       }
 
       toast({
@@ -140,6 +146,17 @@ const ContactSection = () => {
                 <CardContent className="p-6">
                   <h3 className="comic-panel-title mb-6 text-3xl">Send a Message</h3>
                   <form onSubmit={handleSubmit} className="space-y-4">
+                    {/* Hidden from people; bots that fill it are dropped server-side. */}
+                    <input
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                    />
                     <div className="space-y-2">
                       <label htmlFor="name" className="comic-label">
                         Name

@@ -11,14 +11,11 @@ import Projects from "./pages/Projects";
 import NotFound from "./pages/NotFound";
 import CustomCursor from "./components/CustomCursor";
 import { playClickSound } from "./lib/click-sound";
-import { initBackgroundMusic } from "./lib/background-music";
 
 const queryClient = new QueryClient();
 
 const App = () => {
   useEffect(() => {
-    initBackgroundMusic();
-
     // Listens on window so React handlers run first: the mute button's own click obeys its new state.
     window.addEventListener("click", playClickSound);
     return () => window.removeEventListener("click", playClickSound);

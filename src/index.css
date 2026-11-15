@@ -508,6 +508,36 @@
   rotate: 8deg;
 }
 
+/* Each stretch of the route eases in and out, so the spider creeps and slows rather than gliding. */
+.comic-spider {
+  offset-distance: 12%;
+  offset-rotate: auto;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+  animation: comic-spider-crawl linear infinite;
+}
+
+.comic-spider-leg-a,
+.comic-spider-leg-b {
+  animation: comic-spider-step 0.5s ease-in-out infinite alternate;
+}
+
+.comic-spider-leg-b {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes comic-spider-crawl {
+  0% { offset-distance: 0%; animation-timing-function: ease-in-out; }
+  38% { offset-distance: 38%; animation-timing-function: ease-in-out; }
+  55% { offset-distance: 55%; animation-timing-function: ease-in-out; }
+  93% { offset-distance: 93%; animation-timing-function: ease-in-out; }
+  100% { offset-distance: 100%; }
+}
+
+@keyframes comic-spider-step {
+  from { rotate: -7deg; }
+  to { rotate: 7deg; }
+}
+
 .comic-cursor {
   will-change: transform;
 }
@@ -587,6 +617,12 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .comic-spider,
+  .comic-spider-leg-a,
+  .comic-spider-leg-b {
+    animation: none;
   }
 
   .comic-panel,

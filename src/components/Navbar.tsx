@@ -6,7 +6,6 @@ import { useTheme } from "next-themes";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import NavbarLink from "./NavbarLinks";
 import SoundToggle from "./SoundToggle";
-import MusicToggle from "./MusicToggle";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -125,7 +124,6 @@ const Navbar = () => {
             </ul>
             
             <div className="flex items-center gap-3">
-            <MusicToggle />
             <SoundToggle />
             {/* Theme Toggle */}
             <Button
@@ -141,7 +139,6 @@ const Navbar = () => {
           
           {/* Mobile Menu Button */}
           <div className="flex items-center gap-2 md:hidden">
-            <MusicToggle />
             <SoundToggle />
             <Button
               size="icon"
