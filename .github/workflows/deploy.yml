@@ -27,6 +27,10 @@ jobs:
       - name: Build project
         run: npm run build
 
+      # gh-pages holds only built files; tell Vercel not to try building it.
+      - name: Disable Vercel builds for gh-pages
+        run: echo '{"git":{"deploymentEnabled":false}}' > dist/vercel.json
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
