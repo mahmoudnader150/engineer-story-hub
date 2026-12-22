@@ -3,615 +3,159 @@
 @tailwind utilities;
 
 @layer base {
+  /* Light theme: derived from the dark palette, which is the one in the Figma file. */
   :root {
-    /* Comic print palette: the same in both themes */
-    --ink: 232 45% 7%;
-    --spider-red: 355 84% 45%;
-    --spider-red-deep: 355 84% 38%;
-    --spider-blue: 221 80% 32%;
-    --pow-yellow: 48 100% 62%;
-
-    /* Theme-dependent comic tokens */
-    --panel-shadow: var(--ink);
-    --title: var(--spider-red);
-    --web-line: 232 45% 7% / 0.3;
-    --dot: 221 60% 40% / 0.12;
-
-    --background: 44 65% 93%;
-    --foreground: 232 45% 7%;
-
-    --card: 45 80% 98%;
-    --card-foreground: 232 45% 7%;
-
-    --popover: 45 80% 98%;
-    --popover-foreground: 232 45% 7%;
-
-    --primary: 355 84% 45%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 221 80% 32%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 44 45% 85%;
-    --muted-foreground: 232 22% 26%;
-
-    --accent: 221 80% 36%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 355 84% 45%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 232 45% 7%;
-    --input: 232 45% 7%;
-    --ring: 221 80% 36%;
-
-    --radius: 0rem;
-
-    --sidebar-background: 220 33% 98%;
-    --sidebar-foreground: 240 5% 26%;
-    --sidebar-primary: 240 6% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 5% 96%;
-    --sidebar-accent-foreground: 240 6% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217 91% 60%;
+    --background: 230.0 60.0% 98.0%;
+    --foreground: 233.3 14.8% 12.0%;
+    --lowest: 229.1 40.7% 94.7%;
+    --card: 0.0 0.0% 100.0%;
+    --raised: 233.3 42.9% 95.9%;
+    --highest: 230.8 30.2% 91.6%;
+    --sky: 197.6 100.0% 28.0%;
+    --badge: 207.8 100.0% 89.4%;
+    --badge-foreground: 200.0 100.0% 15.3%;
+    --card-foreground: 233.3 14.8% 12.0%;
+    --popover: 0.0 0.0% 100.0%;
+    --popover-foreground: 233.3 14.8% 12.0%;
+    --primary: 224.3 76.3% 48.0%;
+    --primary-foreground: 0.0 0.0% 100.0%;
+    --secondary: 233.3 42.9% 95.9%;
+    --secondary-foreground: 233.3 14.8% 12.0%;
+    --muted: 233.3 42.9% 95.9%;
+    --muted-foreground: 234.0 11.9% 32.9%;
+    --accent: 230.8 30.2% 91.6%;
+    --accent-foreground: 233.3 14.8% 12.0%;
+    --destructive: 0.0 75.5% 41.6%;
+    --destructive-foreground: 0.0 0.0% 100.0%;
+    --border: 233.3 18.7% 81.2%;
+    --input: 233.3 18.7% 81.2%;
+    --ring: 197.6 100.0% 28.0%;
+    --glow: 0.1;
+    --sheen: 0.06;
+    --radius: 0.25rem;
   }
 
   .dark {
-    --panel-shadow: var(--spider-red);
-    --title: var(--pow-yellow);
-    --web-line: 0 0% 100% / 0.28;
-    --dot: 221 70% 60% / 0.16;
-
-    --background: 229 55% 9%;
-    --foreground: 44 65% 94%;
-
-    --card: 226 48% 17%;
-    --card-foreground: 44 65% 94%;
-
-    --popover: 226 48% 17%;
-    --popover-foreground: 44 65% 94%;
-
-    --primary: 355 84% 45%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 221 80% 32%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 226 40% 24%;
-    --muted-foreground: 44 25% 82%;
-
-    --accent: 48 100% 62%;
-    --accent-foreground: 232 45% 7%;
-
-    --destructive: 355 84% 45%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 232 45% 7%;
-    --input: 232 45% 7%;
-    --ring: 48 100% 62%;
+    --background: 228.0 22.7% 8.6%;
+    --foreground: 245.0 25.0% 90.6%;
+    --lowest: 228.0 29.4% 6.7%;
+    --card: 233.3 14.8% 12.0%;
+    --raised: 233.3 13.0% 13.5%;
+    --highest: 234.0 11.1% 17.6%;
+    --sky: 204.9 100.0% 76.9%;
+    --badge: 197.7 100.0% 45.1%;
+    --badge-foreground: 200.0 100.0% 15.3%;
+    --card-foreground: 245.0 25.0% 90.6%;
+    --popover: 233.3 14.8% 12.0%;
+    --popover-foreground: 245.0 25.0% 90.6%;
+    --primary: 229.2 100.0% 85.9%;
+    --primary-foreground: 222.5 100.0% 25.5%;
+    --secondary: 233.3 13.0% 13.5%;
+    --secondary-foreground: 245.0 25.0% 90.6%;
+    --muted: 233.3 13.0% 13.5%;
+    --muted-foreground: 236.8 19.2% 80.6%;
+    --accent: 234.0 11.1% 17.6%;
+    --accent-foreground: 245.0 25.0% 90.6%;
+    --destructive: 6.4 100.0% 83.5%;
+    --destructive-foreground: 357.1 100.0% 20.6%;
+    --border: 230.0 11.8% 29.8%;
+    --input: 230.0 11.8% 29.8%;
+    --ring: 204.9 100.0% 76.9%;
+    --glow: 0.25;
+    --sheen: 0.08;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    /* Keeps section headings clear of the sticky header */
+    scroll-padding-top: 65px;
+  }
+
   body {
-    @apply bg-background text-foreground text-[1.0625rem];
+    @apply bg-background font-sans text-foreground antialiased;
     overflow-x: clip;
   }
 
-  html {
-    scroll-behavior: smooth;
-    /* Keeps section headings clear of the fixed navbar */
-    scroll-padding-top: 4.5rem;
-  }
-
   h1, h2, h3 {
-    @apply font-display font-normal;
-    letter-spacing: 0.03em;
+    @apply font-display;
   }
 
   :focus-visible {
-    outline: 3px solid hsl(var(--ring));
+    outline: 2px solid hsl(var(--ring));
     outline-offset: 2px;
-  }
-
-  /* The web reticle replaces the pointer only where there is a real mouse. */
-  @media (hover: hover) and (pointer: fine) {
-    html, html * {
-      cursor: none !important;
-    }
   }
 }
 
 @layer components {
   .container-custom {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6;
   }
 
-  .section-padding {
-    @apply py-16 md:py-24;
+  /* Small monospaced labels */
+  .label-mono {
+    @apply font-mono text-xs tracking-[0.4px];
   }
-}
 
-/*
- * The comic kit. Deliberately outside any @layer: these need to beat the Tailwind
- * utilities baked into the shadcn Card, Button, Badge and Input components.
- * Tailwind emits hover: variants after this file, so hover rules below repeat a
- * class to outrank them.
- */
+  .panel {
+    @apply rounded border bg-card;
+  }
 
-/* ---------- Printed backgrounds ---------- */
+  /* A panel with a diagonal band of light across it */
+  .panel-sheen {
+    @apply panel relative overflow-hidden transition-colors;
+  }
 
-.comic-section {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  border-top: 6px solid hsl(var(--ink));
-}
-
-.comic-bg-paper {
-  background-color: hsl(var(--background));
-  background-image: radial-gradient(hsl(var(--dot)) 28%, transparent 30%);
-  background-size: 11px 11px;
-}
-
-.comic-bg-blue {
-  background-color: hsl(var(--spider-blue));
-  background-image: radial-gradient(hsl(232 60% 18% / 0.75) 26%, transparent 28%);
-  background-size: 12px 12px;
-}
-
-/* Sunburst red, overprinted with a halftone */
-.comic-bg-cover {
-  background-color: hsl(var(--spider-red));
-  background-image:
-    radial-gradient(hsl(var(--ink) / 0.26) 24%, transparent 26%),
-    repeating-conic-gradient(
-      from 0deg at 72% 45%,
-      hsl(var(--spider-red)) 0deg 10deg,
-      hsl(var(--spider-red-deep)) 10deg 20deg
+  .panel-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      hsl(var(--sky) / 0) 30%,
+      hsl(var(--sky) / var(--sheen)) 50%,
+      hsl(var(--sky) / 0) 70%
     );
-  background-size: 12px 12px, 100% 100%;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded text-sm font-semibold leading-5 tracking-[0.1px] transition-colors;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary px-6 py-3 text-primary-foreground hover:bg-primary/85;
+  }
+
+  .btn-outline {
+    @apply btn border bg-raised px-6 py-3 text-foreground hover:border-primary;
+  }
+
+  .text-link {
+    @apply transition-colors hover:text-foreground hover:underline underline-offset-4;
+  }
 }
 
-.comic-web-line {
-  color: hsl(var(--web-line));
+.caret {
+  animation: caret-blink 1s steps(1) infinite;
 }
 
-/* ---------- Lettering ---------- */
-
-.comic-cover-title {
-  font-family: theme("fontFamily.display");
-  font-size: clamp(4rem, 15vw, 9rem);
-  line-height: 0.92;
-  letter-spacing: 0.02em;
-  color: hsl(var(--pow-yellow));
-  -webkit-text-stroke: clamp(6px, 1.2vw, 12px) hsl(var(--ink));
-  paint-order: stroke fill;
-  text-shadow: clamp(4px, 0.8vw, 8px) clamp(4px, 0.8vw, 8px) 0 hsl(var(--ink));
-  transform: rotate(-2deg);
-  transform-origin: left center;
-}
-
-.comic-cover-subtitle {
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  line-height: 1;
-  color: #fff;
-  -webkit-text-stroke: 5px hsl(var(--ink));
-  paint-order: stroke fill;
-  text-shadow: 3px 3px 0 hsl(var(--ink));
-}
-
-.comic-title {
-  line-height: 1;
-  color: hsl(var(--title));
-  text-shadow: 3px 3px 0 hsl(var(--ink));
-}
-
-.comic-title-light {
-  color: hsl(var(--pow-yellow));
-  -webkit-text-stroke: 5px hsl(var(--ink));
-  paint-order: stroke fill;
-  text-shadow: 4px 4px 0 hsl(var(--ink));
-}
-
-.comic-panel-title {
-  font-family: theme("fontFamily.display");
-  line-height: 1.05;
-  letter-spacing: 0.03em;
-  color: hsl(var(--title));
-}
-
-/* The narrator's yellow box */
-.comic-caption {
-  display: inline-block;
-  width: fit-content;
-  padding: 0.3rem 0.75rem;
-  font-family: theme("fontFamily.comic");
-  font-size: 0.9rem;
-  font-weight: 700;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  color: hsl(var(--ink));
-  background: hsl(var(--pow-yellow));
-  border: 3px solid hsl(var(--ink));
-  box-shadow: 3px 3px 0 hsl(var(--ink));
-}
-
-/* Long copy sits on a solid panel so it stays readable over any print */
-.comic-narration {
-  padding: 0.9rem 1.15rem;
-  color: hsl(var(--card-foreground));
-  background: hsl(var(--card));
-  border: 3px solid hsl(var(--ink));
-  box-shadow: 4px 4px 0 hsl(var(--ink));
-}
-
-.comic-label {
-  font-family: theme("fontFamily.comic");
-  font-size: 0.95rem;
-  font-weight: 700;
-}
-
-/* ---------- Panels ---------- */
-
-.comic-panel {
-  background: hsl(var(--card));
-  color: hsl(var(--card-foreground));
-  border: 4px solid hsl(var(--ink));
-  border-radius: 0;
-  box-shadow: 8px 8px 0 hsl(var(--panel-shadow));
-  transition: translate 160ms ease-out, rotate 160ms ease-out, box-shadow 160ms ease-out;
-}
-
-/* Hand-laid panels, never quite square. Individual transform properties so the
-   tilt, the hover lift and the scroll-in pop can't overwrite one another. */
-.comic-grid > .comic-panel:nth-child(odd),
-.tilt-l {
-  rotate: -0.35deg;
-}
-
-.comic-grid > .comic-panel:nth-child(even),
-.tilt-r {
-  rotate: 0.4deg;
-}
-
-/* The same angle moves a wide panel's far edge much further, and softens its text. */
-.comic-grid > .comic-panel.comic-panel-wide {
-  rotate: 0.12deg;
-}
-
-.comic-panel:hover,
-.comic-grid > .comic-panel:hover,
-.comic-grid > .comic-panel.comic-panel-wide:hover {
-  rotate: 0deg;
-  translate: -3px -3px;
-  box-shadow: 12px 12px 0 hsl(var(--panel-shadow));
-}
-
-.comic-band {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.5rem 4.5rem 0.5rem 1.5rem;
-  color: #fff;
-  border-bottom: 4px solid hsl(var(--ink));
-  background-size: 9px 9px;
-}
-
-.comic-band-red {
-  background-color: hsl(var(--spider-red));
-  background-image: radial-gradient(hsl(var(--ink) / 0.28) 26%, transparent 28%);
-}
-
-.comic-band-blue {
-  background-color: hsl(var(--spider-blue));
-  background-image: radial-gradient(hsl(var(--ink) / 0.4) 26%, transparent 28%);
-}
-
-/* Word balloon */
-.comic-speech {
-  position: relative;
-  padding: 1.5rem 1.75rem;
-  color: hsl(var(--card-foreground));
-  background: hsl(var(--card));
-  border: 4px solid hsl(var(--ink));
-  border-radius: 2rem;
-  box-shadow: 6px 6px 0 hsl(var(--ink));
-}
-
-.comic-speech::after {
-  content: "";
+.glow {
   position: absolute;
-  left: 3rem;
-  top: -2.1rem;
-  width: 2.5rem;
-  height: 2.1rem;
-  background: hsl(var(--ink));
-  clip-path: polygon(0 100%, 100% 100%, 12% 0);
-}
-
-.comic-speech::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  left: calc(3rem + 6px);
-  top: -1.45rem;
-  width: 1.7rem;
-  height: 1.7rem;
-  background: hsl(var(--card));
-  clip-path: polygon(0 100%, 100% 100%, 8% 0);
-}
-
-/* ---------- Controls ---------- */
-
-.comic-btn {
-  font-family: theme("fontFamily.display");
-  font-size: 1.25rem;
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  border: 3px solid hsl(var(--ink));
-  border-radius: 0;
-  box-shadow: 4px 4px 0 hsl(var(--ink));
-  transition: translate 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out;
-}
-
-.comic-btn:hover {
-  translate: -2px -2px;
-  box-shadow: 6px 6px 0 hsl(var(--ink));
-}
-
-.comic-btn:active {
-  translate: 3px 3px;
-  box-shadow: 1px 1px 0 hsl(var(--ink));
-}
-
-.comic-btn-red,
-.comic-btn-red.comic-btn-red:hover {
-  color: #fff;
-  background-color: hsl(var(--spider-red));
-}
-
-.comic-btn-yellow,
-.comic-btn-yellow.comic-btn-yellow:hover {
-  color: hsl(var(--ink));
-  background-color: hsl(var(--pow-yellow));
-}
-
-.comic-btn-paper,
-.comic-btn-paper.comic-btn-paper:hover {
-  color: hsl(var(--ink));
-  background-color: hsl(45 80% 98%);
-}
-
-.comic-icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  color: hsl(var(--ink));
-  background: hsl(var(--pow-yellow));
-  border: 3px solid hsl(var(--ink));
   border-radius: 9999px;
-  box-shadow: 3px 3px 0 hsl(var(--ink));
-  transition: translate 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out;
+  filter: blur(64px);
+  animation: glow-drift 18s ease-in-out infinite alternate;
 }
 
-.comic-icon-btn.comic-icon-btn:hover {
-  color: hsl(var(--ink));
-  background: #fff;
-  translate: -1px -2px;
-  box-shadow: 5px 5px 0 hsl(var(--ink));
+@keyframes caret-blink {
+  50% { opacity: 0; }
 }
 
-.comic-icon-chip {
-  flex-shrink: 0;
-  display: inline-flex;
-  padding: 0.35rem;
-  color: #fff;
-  background: hsl(var(--spider-blue));
-  border: 3px solid hsl(var(--ink));
-}
-
-.comic-tag {
-  display: inline-block;
-  padding: 0.1rem 0.55rem;
-  font-family: theme("fontFamily.comic");
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: hsl(var(--ink));
-  background: hsl(var(--pow-yellow));
-  border: 2px solid hsl(var(--ink));
-  border-radius: 0;
-}
-
-.comic-tag.comic-tag:hover {
-  background: hsl(var(--pow-yellow));
-}
-
-.comic-input {
-  font-size: 1rem;
-  background: hsl(var(--background));
-  border: 3px solid hsl(var(--ink));
-  border-radius: 0;
-}
-
-.comic-input::placeholder {
-  color: hsl(var(--muted-foreground));
-}
-
-/* ---------- Navbar and footer ---------- */
-
-.comic-navbar {
-  color: #fff;
-  background: hsl(var(--ink));
-  border-bottom: 5px solid hsl(var(--spider-red));
-}
-
-.comic-navbar.is-scrolled {
-  box-shadow: 0 5px 0 hsl(var(--ink) / 0.35);
-}
-
-.comic-logo {
-  font-family: theme("fontFamily.display");
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  letter-spacing: 0.05em;
-  color: #fff;
-}
-
-.comic-logo span {
-  color: hsl(var(--pow-yellow));
-}
-
-.comic-nav-link {
-  padding: 0.25rem 0.75rem;
-  font-family: theme("fontFamily.display");
-  font-size: 1.3rem;
-  letter-spacing: 0.06em;
-  color: #fff;
-  transition: rotate 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out;
-}
-
-.comic-nav-link:hover,
-.comic-nav-link.is-active {
-  color: hsl(var(--ink));
-  background: hsl(var(--pow-yellow));
-  rotate: -3deg;
-}
-
-.comic-footer {
-  color: #fff;
-  background: hsl(var(--ink));
-  border-top: 6px solid hsl(var(--spider-red));
-}
-
-/* ---------- Sound effects and motion ---------- */
-
-.comic-sfx {
-  z-index: 2;
-  opacity: 0;
-  scale: 0.3;
-  rotate: -18deg;
-  transition: opacity 90ms ease-out, scale 160ms cubic-bezier(0.34, 1.8, 0.64, 1), rotate 160ms ease-out;
-}
-
-.group:hover > .comic-sfx {
-  opacity: 1;
-  scale: 1;
-  rotate: 8deg;
-}
-
-/* Each stretch of the route eases in and out, so the spider creeps and slows rather than gliding. */
-.comic-spider {
-  offset-distance: 12%;
-  offset-rotate: auto;
-  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
-  animation: comic-spider-crawl linear infinite;
-}
-
-.comic-spider-leg-a,
-.comic-spider-leg-b {
-  animation: comic-spider-step 0.5s ease-in-out infinite alternate;
-}
-
-.comic-spider-leg-b {
-  animation-direction: alternate-reverse;
-}
-
-@keyframes comic-spider-crawl {
-  0% { offset-distance: 0%; animation-timing-function: ease-in-out; }
-  38% { offset-distance: 38%; animation-timing-function: ease-in-out; }
-  55% { offset-distance: 55%; animation-timing-function: ease-in-out; }
-  93% { offset-distance: 93%; animation-timing-function: ease-in-out; }
-  100% { offset-distance: 100%; }
-}
-
-@keyframes comic-spider-step {
-  from { rotate: -7deg; }
-  to { rotate: 7deg; }
-}
-
-.comic-cursor {
-  will-change: transform;
-}
-
-.comic-cursor-web {
-  color: hsl(var(--ink));
-  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
-  transition: scale 120ms ease-out;
-}
-
-.comic-cursor-web path {
-  stroke: currentColor;
-  stroke-width: 1.5;
-}
-
-.comic-cursor-web circle {
-  fill: hsl(var(--spider-red));
-}
-
-.comic-cursor.is-active .comic-cursor-web {
-  color: hsl(var(--spider-red));
-  scale: 1.35;
-}
-
-.comic-web-shot {
-  stroke: #fff;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  filter: drop-shadow(0 0 1px hsl(var(--ink))) drop-shadow(0 0 1px hsl(var(--ink)));
-  animation: comic-shot 650ms ease-out both;
-}
-
-.comic-shot-burst {
-  animation: comic-shot-pop 650ms ease-out both;
-}
-
-@keyframes comic-shot {
-  0% { stroke-dashoffset: 1; opacity: 1; }
-  30% { stroke-dashoffset: 0; opacity: 1; }
-  70% { opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 0; }
-}
-
-@keyframes comic-shot-pop {
-  0%, 20% { opacity: 0; scale: 0.2; rotate: -14deg; }
-  38% { opacity: 1; scale: 1.15; rotate: 4deg; }
-  50%, 75% { opacity: 1; scale: 1; rotate: 0deg; }
-  100% { opacity: 0; scale: 1; rotate: 0deg; }
-}
-
-@keyframes comic-wobble {
-  0%, 100% { rotate: -6deg; scale: 1; }
-  50% { rotate: 5deg; scale: 1.07; }
-}
-
-@keyframes comic-pop {
-  from { opacity: 0; scale: 0.92; }
-  to { opacity: 1; scale: 1; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .comic-wobble {
-    animation: comic-wobble 2.6s ease-in-out infinite;
-  }
-
-  /* Panels pop in as they scroll into view. Browsers without scroll timelines just show them. */
-  @supports (animation-timeline: view()) {
-    .comic-panel {
-      animation: comic-pop linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 30%;
-    }
-  }
+@keyframes glow-drift {
+  to { translate: 40px 30px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -619,17 +163,9 @@
     scroll-behavior: auto;
   }
 
-  .comic-spider,
-  .comic-spider-leg-a,
-  .comic-spider-leg-b {
+  .caret,
+  .glow,
+  .animate-ping {
     animation: none;
-  }
-
-  .comic-panel,
-  .comic-btn,
-  .comic-icon-btn,
-  .comic-nav-link,
-  .comic-sfx {
-    transition: none;
   }
 }

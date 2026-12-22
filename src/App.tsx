@@ -1,5 +1,4 @@
 
-import { useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,23 +8,15 @@ import { ThemeProvider } from "next-themes";
 import Index from "./pages/Index";
 import Projects from "./pages/Projects";
 import NotFound from "./pages/NotFound";
-import CustomCursor from "./components/CustomCursor";
-import { playClickSound } from "./lib/click-sound";
+import Background from "./components/Background";
 
 const queryClient = new QueryClient();
 
-const App = () => {
-  useEffect(() => {
-    // Listens on window so React handlers run first: the mute button's own click obeys its new state.
-    window.addEventListener("click", playClickSound);
-    return () => window.removeEventListener("click", playClickSound);
-  }, []);
-
-  return (
+const App = () => (
   <QueryClientProvider client={queryClient}>
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
       <TooltipProvider>
-        <CustomCursor />
+        <Background />
         <Toaster />
         <Sonner />
         <HashRouter>
@@ -43,7 +34,6 @@ const App = () => {
       </TooltipProvider>
     </ThemeProvider>
   </QueryClientProvider>
-  );
-};
+);
 
 export default App;

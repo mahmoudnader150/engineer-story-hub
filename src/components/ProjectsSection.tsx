@@ -1,101 +1,73 @@
-import React from "react";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ExternalLink, Github } from "lucide-react";
-import { projects } from "@/data/portfolio-data";
-import SectionHeading from "@/components/comic/SectionHeading";
-import { Burst, WebCorner, WebDivider } from "@/components/comic/ComicArt";
+import { useState } from "react";
+import ProjectCard from "@/components/ProjectCard";
+import ProjectDialog from "@/components/ProjectDialog";
+import ProjectFilters from "@/components/ProjectFilters";
+import SectionHeading from "@/components/SectionHeading";
+import { GITHUB_URL, projects, type Project } from "@/data/portfolio-data";
+import { useProjectFilter } from "@/hooks/use-project-filter";
 
-const SOUND_EFFECTS = ["POW!", "ZAP!", "BAM!", "THWIP!", "KRAK!", "BOOM!", "WHAM!"];
-const sfx = (index: number) => SOUND_EFFECTS[index % SOUND_EFFECTS.length];
-const issue = (index: number) => `#${String(index + 1).padStart(2, "0")}`;
+const homeProjects = projects.filter((project) => project.tier !== "other");
 
 const ProjectsSection = () => {
-  const featuredProjects = projects.filter(project => project.featured);
-  const otherProjects = projects.filter(project => !project.featured);
+  const filter = useProjectFilter(homeProjects);
+  const [inspected, setInspected] = useState<Project | null>(null);
+  const featured = filter.matches.filter((project) => project.tier === "featured");
+  const archive = filter.matches.filter((project) => project.tier === "archive");
 
   return (
-    <section id="projects" className="comic-section comic-bg-blue section-padding">
-      <WebDivider className="text-white/60" />
-      <WebCorner className="absolute left-0 top-0 -z-10 w-44 text-white/30 md:w-80" />
-      <div className="container-custom">
-        <div className="space-y-12">
-          <SectionHeading
-            eyebrow="Chapter 2: Collected issues"
-            title="Featured Projects"
-            tone="light"
-            subtitle="Here are some of my notable projects. Each one presented unique challenges that helped me grow as a developer."
-          />
+    <section id="work" className="border-t bg-lowest/75 backdrop-blur-sm">
+      <div className="container-custom flex flex-col gap-6 py-16">
+        <SectionHeading eyebrow="03 // Featured work" title="Shipped Projects & Systems">
+          <p className="text-sm leading-[22px] text-muted-foreground lg:w-[448px]">
+            Production web apps, mobile platforms, and AI engines built across full-stack, computer vision, and game
+            theory.
+          </p>
+        </SectionHeading>
 
-          <div className="comic-grid grid grid-cols-1 lg:grid-cols-2 gap-10">
-            {featuredProjects.map((project, index) => (
-              <Card key={index} className="comic-panel group relative flex flex-col">
-                <div className={`comic-band ${index % 2 === 0 ? "comic-band-red" : "comic-band-blue"}`}>
-                  <span className="font-display text-3xl tracking-wider">Issue {issue(index)}</span>
-                  <Badge variant="secondary" className="comic-tag">{project.category}</Badge>
-                </div>
-                <Burst word={sfx(index)} className="comic-sfx absolute -right-5 -top-10 w-32" />
-                <CardHeader className="flex-grow">
-                  <CardTitle className="comic-panel-title text-4xl font-normal">{project.title}</CardTitle>
-                  <CardDescription className="text-base">{project.description}</CardDescription>
-                </CardHeader>
-                <CardFooter className="flex justify-between">
-                  <Button asChild size="sm" className="comic-btn comic-btn-red">
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1">
-                      <Github size={16} />
-                      <span>Code</span>
-                    </a>
-                  </Button>
-                  {project.liveLink !== "#" && (
-                    <Button asChild size="sm" className="comic-btn comic-btn-yellow">
-                      <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1">
-                        <span>Live Demo</span>
-                        <ExternalLink size={16} />
-                      </a>
-                    </Button>
-                  )}
-                </CardFooter>
-              </Card>
+        <ProjectFilters {...filter} />
+
+        {featured.length > 0 && (
+          <div className="grid gap-6 pt-2 md:grid-cols-2 lg:grid-cols-3">
+            {featured.map((project) => (
+              <ProjectCard key={project.title} project={project} onInspect={setInspected} />
             ))}
           </div>
+        )}
+        {filter.matches.length === 0 && (
+          <p className="py-8 text-center text-muted-foreground">No projects match that filter.</p>
+        )}
 
-          <SectionHeading eyebrow="Also in this universe" title="Other Projects" tone="light" size="md" />
-
-          <div className="comic-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {otherProjects.map((project, index) => (
-              <Card key={index} className="comic-panel group relative flex flex-col">
-                <Burst word={sfx(index + featuredProjects.length)} className="comic-sfx absolute -right-4 -top-8 w-24" />
-                <CardHeader className="flex-grow">
-                  <CardTitle className="comic-panel-title text-3xl font-normal">{project.title}</CardTitle>
-                  <CardDescription className="text-base">{project.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-2">
-                    <Badge variant="secondary" className="comic-tag">{project.category}</Badge>
-                  </div>
-                </CardContent>
-                <CardFooter className="flex justify-between">
-                  <Button asChild size="sm" className="comic-btn comic-btn-paper">
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1">
-                      <Github size={14} />
-                      <span>Code</span>
-                    </a>
-                  </Button>
-                  {project.liveLink !== "#" && (
-                    <Button asChild size="sm" className="comic-btn comic-btn-yellow">
-                      <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1">
-                        <span>Demo</span>
-                        <ExternalLink size={14} />
-                      </a>
-                    </Button>
-                  )}
-                </CardFooter>
-              </Card>
+        <div className="flex flex-col gap-4 border-t pt-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-mono text-xs font-normal uppercase tracking-[0.6px] text-sky">
+              More projects // Archive
+            </h3>
+            <a
+              href={`${GITHUB_URL}?tab=repositories`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="label-mono text-link text-primary"
+            >
+              View all on GitHub ↗
+            </a>
+          </div>
+          <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+            {archive.map((project) => (
+              <button
+                key={project.title}
+                type="button"
+                onClick={() => setInspected(project)}
+                className="panel-sheen flex flex-col gap-1 p-4 text-left hover:border-primary"
+              >
+                <span className="label-mono uppercase text-sky">{project.eyebrow}</span>
+                <span className="font-display font-semibold">{project.title}</span>
+                <span className="text-sm leading-[22px] text-muted-foreground">{project.summary}</span>
+              </button>
             ))}
           </div>
         </div>
       </div>
+      <ProjectDialog project={inspected} onClose={() => setInspected(null)} />
     </section>
   );
 };

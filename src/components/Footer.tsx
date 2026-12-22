@@ -1,34 +1,23 @@
+import Icon from "@/components/Icon";
 
-import React from "react";
-import { Button } from "@/components/ui/button";
-import { ArrowUp } from "lucide-react";
-
-const Footer = () => {
-  return (
-    <footer className="comic-footer py-8">
-      <div className="container-custom">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="text-center md:text-left">
-            <p className="font-display text-3xl tracking-wider text-pow-yellow">To be continued…</p>
-            <p className="text-sm text-white/80 mt-1">
-              © {new Date().getFullYear()} MAHMOUD NADER ALI. All rights reserved.
-            </p>
-            <p className="text-xs text-white/70 mt-1">
-              Egypt, Giza
-            </p>
-          </div>
-          <Button
-            size="icon"
-            className="comic-icon-btn"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label="Scroll to top"
-          >
-            <ArrowUp size={20} />
-          </Button>
-        </div>
+const Footer = () => (
+  <footer className="border-t bg-lowest/85 backdrop-blur-sm">
+    <div className="container-custom label-mono flex flex-col gap-3 py-6 uppercase text-muted-foreground lg:flex-row lg:items-center lg:justify-between">
+      <p>© {new Date().getFullYear()} Mahmoud Nader Ali · Software Engineer @ IBM Egypt</p>
+      <div className="flex items-center justify-between gap-6">
+        <p>Giza, Egypt · Full-Stack · AI Engineering</p>
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0 })}
+          aria-label="Back to top"
+          className="flex items-center gap-1 uppercase text-primary transition-colors hover:text-foreground"
+        >
+          Top
+          <Icon name="arrow_upward" size={14} />
+        </button>
       </div>
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);
 
 export default Footer;

@@ -20,15 +20,19 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
-				display: ['Bangers', 'Impact', 'sans-serif'],
-				comic: ['"Comic Neue"', '"Comic Sans MS"', 'cursive']
+				sans: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+				display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+				mono: ['"Space Mono"', 'ui-monospace', 'monospace']
 			},
 			colors: {
-				ink: 'hsl(var(--ink))',
-				'spider-red': 'hsl(var(--spider-red))',
-				'spider-blue': 'hsl(var(--spider-blue))',
-				'pow-yellow': 'hsl(var(--pow-yellow))',
+				lowest: 'hsl(var(--lowest))',
+				raised: 'hsl(var(--raised))',
+				highest: 'hsl(var(--highest))',
+				sky: 'hsl(var(--sky))',
+				badge: {
+					DEFAULT: 'hsl(var(--badge))',
+					foreground: 'hsl(var(--badge-foreground))'
+				},
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
@@ -76,7 +80,7 @@ export default {
 			borderRadius: {
 				lg: 'var(--radius)',
 				md: 'calc(var(--radius) - 2px)',
-				sm: 'calc(var(--radius) - 4px)'
+				sm: 'calc(var(--radius) - 2px)'
 			},
 			keyframes: {
 				'accordion-down': {

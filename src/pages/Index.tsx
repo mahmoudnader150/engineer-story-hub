@@ -1,22 +1,20 @@
-
-import React from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
+import InfoSection from "@/components/InfoSection";
+import SkillsSection from "@/components/SkillsSection";
 import ProjectsSection from "@/components/ProjectsSection";
-import ExperienceSection from "@/components/ExperienceSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="flex-grow">
         <HeroSection />
-        <AboutSection />
+        <InfoSection />
+        <SkillsSection />
         <ProjectsSection />
-        <ExperienceSection />
         <ContactSection />
       </main>
       <Footer />
