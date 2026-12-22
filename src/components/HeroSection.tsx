@@ -19,7 +19,7 @@ const HeroSection = () => {
               <span className="absolute inset-0 animate-ping rounded-full bg-sky" />
               <span className="size-2 rounded-full bg-sky" />
             </span>
-            SWE @ IBM Egypt · Open to opportunities
+            SWE @ IBM Egypt
           </p>
 
           <h1 className="text-[34px] font-bold leading-[1.1] tracking-[-1.5px] sm:text-5xl lg:text-[56px] lg:leading-[62px]">

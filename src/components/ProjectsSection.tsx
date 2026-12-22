@@ -27,7 +27,7 @@ const ProjectsSection = () => {
         <ProjectFilters {...filter} />
 
         {featured.length > 0 && (
-          <div className="grid gap-6 pt-2 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 pt-2 md:grid-cols-2">
             {featured.map((project) => (
               <ProjectCard key={project.title} project={project} onInspect={setInspected} />
             ))}

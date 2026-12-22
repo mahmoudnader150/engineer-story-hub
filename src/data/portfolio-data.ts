@@ -198,6 +198,18 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "Mindboard",
+    tier: "featured",
+    domains: ["web"],
+    eyebrow: "Web App · Real-Time Collaboration",
+    summary: "Planner built from shared workspaces: boards of to-dos, notes, reminders, calendars, and files, with live sync, comments, friends, and communities.",
+    description: "A planner built from workspaces. Each workspace is a board of cards: to-dos, notes, reminders, a calendar, a stopwatch, and a viewer for PDF, Excel, Word, image, video and text files. Boards sync live between people, with comments, notifications, online status, friends, and public or private communities.",
+    tags: ["Next.js", "TypeScript", "Supabase", "Stripe"],
+    // The repository is private, so there is no source link to show.
+    repos: [],
+    liveLink: "https://mindboard-lake.vercel.app/",
+  },
+  {
     title: "VolunHero",
     tier: "featured",
     domains: ["mobile", "ai"],
